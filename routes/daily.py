@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect
 from services.reports import add_log, get_all_logs
+from services.validation import validate_daily_log
 
 daily_bp = Blueprint("daily", __name__)
 
@@ -11,6 +12,15 @@ def home():
 @daily_bp.route("/daily", methods=["GET", "POST"])
 def daily():
     if request.method == "POST":
+        errors = validate_daily_log(request.form)
+
+        if errors:
+            return render_template(
+                "daily.html",
+                errors=errors,
+                form=request.form
+            )
+
         add_log(
             date=request.form.get("date"),
             energy=request.form.get("energy"),
@@ -19,6 +29,7 @@ def daily():
             food=request.form.get("food"),
             notes=request.form.get("notes")
         )
+
         return redirect("/")
 
-    return render_template("daily.html")
+    return render_template("daily.html", errors=[], form={})

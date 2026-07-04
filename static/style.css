@@ -140,3 +140,16 @@ button:hover {
         padding: 16px 18px;
     }
 }
+
+.error-box {
+    background-color: #3a1515;
+    border: 1px solid #ff6b6b;
+    color: #ffd6d6;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.error-box p {
+    margin: 6px 0;
+}
