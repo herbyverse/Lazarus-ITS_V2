@@ -1,4 +1,5 @@
 from services.database import get_connection
+from database.backup import backup_database
 
 def add_log(date, energy, mood, stomach, food, notes):
     conn = get_connection()
@@ -9,6 +10,8 @@ def add_log(date, energy, mood, stomach, food, notes):
 
     conn.commit()
     conn.close()
+
+    backup_database()
 
 def get_all_logs():
     conn = get_connection()
