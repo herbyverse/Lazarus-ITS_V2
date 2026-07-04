@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Lazarus ITS v2</title>
+</head>
+<body>
+    <h1>Lazarus Daily Logs</h1>
+
+    <p><a href="/daily">Add Daily Log</a></p>
+
+    {% if logs %}
+    {% for log in logs %}
+        <div class="log-card">
+            <div class="log-date">{{ log["date"] }}</div>
+
+            <div>Energy: {{ log["energy"] }}</div>
+            <div>Mood: {{ log["mood"] }}</div>
+            <div>Stomach: {{ log["stomach"] }}</div>
+            <div>Food: {{ log["food"] }}</div>
+
+            <div class="log-notes">
+                Notes: {{ log["notes"] }}
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No logs yet.</p>
+{% endif %}
+</body>
+</html>

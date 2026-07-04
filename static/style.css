@@ -1,0 +1,41 @@
+body {
+    background-color: #0b0f16;
+    color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+a {
+    color: #ffb347;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+a:hover {
+    color: #ffd580
+}
+
+.log-card {
+    background-color: #151b24;
+    border: 1px solid #2a3441;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 18px 0;
+    max-width: 800px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.log-date {
+    color: #ffb347;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.log-notes {
+    margin-top: 8px;
+    white-space: pre-wrap;
+}

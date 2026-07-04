@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Add Daily Log</title>
+</head>
+<body>
+    <h1>Add Daily Log</h1>
+
+    <form method="POST">
+        <label>Date:</label><br>
+        <input type="date" name="date"><br><br>
+
+        <label>Energy:</label><br>
+        <input type="number" name="energy" min="1" max="10"><br><br>
+
+        <label>Mood:</label><br>
+        <input type="number" name="mood" min="1" max="10"><br><br>
+
+        <label>Stomach:</label><br>
+        <input type="number" name="stomach" min="1" max="10"><br><br>
+
+        <label>Food:</label><br>
+        <input type="text" name="food"><br><br>
+
+        <label>Notes:</label><br>
+        <textarea name="notes" rows="5" cols="40"></textarea><br><br>
+
+        <button type="submit">Save Log</button>
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>
