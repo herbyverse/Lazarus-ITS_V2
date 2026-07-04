@@ -12,7 +12,6 @@ def backup_database():
     backup_name = f"lazarus_backup_{today}.db"
     backup_path = BACKUP_DIR / backup_name
 
-    if not backup_path.exists():
-        shutil.copy2(DB_PATH, backup_path)
+    shutil.copy2(DB_PATH, backup_path)
 
     return backup_path

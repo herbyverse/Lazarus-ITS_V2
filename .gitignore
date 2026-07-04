@@ -11,7 +11,7 @@ env/
 # VS Code
 .vscode/
 
-#  and SQLite databases
+# SQLite databases
 *.db
 
 #Database backups
