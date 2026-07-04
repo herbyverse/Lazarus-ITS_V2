@@ -11,8 +11,11 @@ env/
 # VS Code
 .vscode/
 
-# Database
+#  and SQLite databases
 *.db
+
+#Database backups
+database/backups/
 
 # Python environment files
 .env
@@ -22,3 +25,6 @@ env/
 
 # Windows
 Thumbs.db
+
+# Eported Files
+exports/
