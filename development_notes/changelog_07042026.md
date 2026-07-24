@@ -74,3 +74,34 @@ Deferred:
 - Dossiers
 - Memory retrieval
 - Agents
+
+### 2026-07-04
+
+### Input Validation
+
+- Added server-side validation service (`services/validation.py`).
+- Required daily log date before submission.
+- Validated Energy, Mood, and Stomach values as numeric.
+- Restricted Energy, Mood, and Stomach values to a range of 1–10.
+- Prevented invalid entries from being written to SQLite.
+- Preserved form values after validation errors to improve usability.
+- Added custom validation error display to the daily log page.
+- Styled validation messages to match the Lazarus dark theme.
+
+### Browser Validation
+
+- Added HTML5 validation using:
+  - `required`
+  - `type="number"`
+  - `min`
+  - `max`
+- Mobile browsers now provide immediate feedback before submitting invalid forms.
+
+### Reliability
+
+Lazarus now validates data at two levels:
+
+- Browser (client-side)
+- Flask (server-side)
+
+This improves data integrity while maintaining a user-friendly workflow.

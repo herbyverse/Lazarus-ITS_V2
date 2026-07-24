@@ -1,0 +1,7 @@
+services:
+  lazarus:
+    build: .
+    container_name: lazarus
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
