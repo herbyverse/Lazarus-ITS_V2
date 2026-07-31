@@ -4,4 +4,6 @@ services:
     container_name: lazarus
     ports:
       - "5000:5000"
+    volumes:
+      - ./database:/app/database
     restart: unless-stopped
