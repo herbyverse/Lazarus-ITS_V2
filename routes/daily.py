@@ -22,7 +22,7 @@ def daily():
                 form=request.form
             )
 
-                add_log(
+        add_log(
             date=request.form.get("date"),
             energy=request.form.get("energy"),
             mood=request.form.get("mood"),
