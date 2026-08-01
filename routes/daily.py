@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect
 from services.reports import add_log, get_all_logs
 from services.validation import validate_daily_log
+from database.backup import backup_database
 
 daily_bp = Blueprint("daily", __name__)
 
@@ -21,7 +22,7 @@ def daily():
                 form=request.form
             )
 
-        add_log(
+                add_log(
             date=request.form.get("date"),
             energy=request.form.get("energy"),
             mood=request.form.get("mood"),
@@ -29,6 +30,8 @@ def daily():
             food=request.form.get("food"),
             notes=request.form.get("notes")
         )
+
+        backup_database()
 
         return redirect("/")
 
