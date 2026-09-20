@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Recent Entries — Lazarus ITS v2</title>
+</head>
+
+<body>
+    <h1>Recent Entries</h1>
+    <p>Your five most recent daily logs.</p>
+
+    {% if logs %}
+        {% for log in logs %}
+            <div class="log-card">
+                <h2>
+                    <a href="{{ url_for('daily.view_entry', log_id=log['id']) }}">
+                        {{ log["date"] }}
+                    </a>
+                </h2>
+                <p>Entry #{{ log["id"] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="log-card">
+            <p>No entries yet.</p>
+        </div>
+    {% endif %}
+
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>

@@ -5,28 +5,28 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>Lazarus ITS v2</title>
 </head>
+
 <body>
-    <h1>Lazarus Daily Logs</h1>
+    <h1>Lazarus ITS v2</h1>
 
-    <p><a href="/daily">Add Daily Log</a></p>
+    <p>Your personal information system</p>
 
-    {% if logs %}
-    {% for log in logs %}
-        <div class="log-card">
-            <div class="log-date">{{ log["date"] }}</div>
+    <div class="log-card">
+        <h2>Daily Logging</h2>
+        <p>Create a new daily entry.</p>
+        <a href="/daily">Add Daily Log</a>
+    </div>
 
-            <div>Energy: {{ log["energy"] }}</div>
-            <div>Mood: {{ log["mood"] }}</div>
-            <div>Stomach: {{ log["stomach"] }}</div>
-            <div>Food: {{ log["food"] }}</div>
+    <div class="log-card">
+        <h2>Recent Entries</h2>
+        <p>View your five most recent entries.</p>
+        <a href="/recent">View Recent Entries</a>
+    </div>
 
-            <div class="log-notes">
-                Notes: {{ log["notes"] }}
-            </div>
-        </div>
-    {% endfor %}
-{% else %}
-    <p>No logs yet.</p>
-{% endif %}
+    <div class="log-card">
+        <h2>History</h2>
+        <p>Browse your previous entries.</p>
+        <a href="{{ url_for('daily.history') }}">View History</a>
+    </div>
 </body>
 </html>

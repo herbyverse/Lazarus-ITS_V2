@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Daily Entry — Lazarus ITS v2</title>
+</head>
+
+<body>
+    <h1>Daily Entry</h1>
+
+    <div class="log-card">
+        <h2>{{ log["date"] }}</h2>
+
+        <p><strong>Energy:</strong> {{ log["energy"] }}</p>
+        <p><strong>Mood:</strong> {{ log["mood"] }}</p>
+        <p><strong>Stomach:</strong> {{ log["stomach"] }}</p>
+        <p><strong>Food:</strong> {{ log["food"] }}</p>
+        <p><strong>Notes:</strong> {{ log["notes"] }}</p>
+    </div>
+
+    <p><a href="{{ url_for('daily.recent_entries') }}">Back to Recent Entries</a></p>
+    <p><a href="{{ url_for('daily.home') }}">Back to Home</a></p>
+</body>
+</html>

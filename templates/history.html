@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>History — Lazarus ITS v2</title>
+</head>
+
+<body>
+    <h1>History</h1>
+    <p>Browse your previous daily logs.</p>
+
+    {% if logs %}
+        {% for log in logs %}
+            <div class="log-card">
+                <h2>
+                    <a href="{{ url_for('daily.view_entry', log_id=log['id']) }}">
+                        {{ log["date"] }}
+                    </a>
+                </h2>
+                <p>Entry #{{ log["id"] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="log-card">
+            <p>No entries found on this page.</p>
+        </div>
+    {% endif %}
+
+    <p>
+        {% if page > 1 %}
+            <a href="{{ url_for('daily.history', page=page-1) }}">Previous</a>
+        {% endif %}
+
+        {% if logs|length == 10 %}
+            <a href="{{ url_for('daily.history', page=page+1) }}">Next</a>
+        {% endif %}
+    </p>
+
+    <p><a href="{{ url_for('daily.home') }}">Back to Home</a></p>
+</body>
+</html>
